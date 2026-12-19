@@ -1,0 +1,71 @@
+{
+  "id": "kiraify-card-studio",
+  "type": "skill",
+  "name": "绮迹名片工作室",
+  "description": "从文字需求、已有素材或参考图制作、复刻和修改双面名片，输出可编辑的 json_card_v1 及正反面 PNG。本地制作、预览和导出无需绮迹账号。",
+  "author": {
+    "name": "Kiraify Tech",
+    "url": "https://github.com/kiraify-tech"
+  },
+  "source": {
+    "primaryFile": "kiraify-card-studio/SKILL.md",
+    "sourceUrl": "https://github.com/kiraify-tech/card-studio/blob/6331cc2177d3a7364b52186fd874dab748b5418c/kiraify-card-studio/SKILL.md",
+    "rawUrl": "https://raw.githubusercontent.com/kiraify-tech/card-studio/6331cc2177d3a7364b52186fd874dab748b5418c/kiraify-card-studio/SKILL.md"
+  },
+  "repository": "https://github.com/kiraify-tech/card-studio/tree/6331cc2177d3a7364b52186fd874dab748b5418c/kiraify-card-studio",
+  "url": "https://github.com/kiraify-tech/card-studio/releases/tag/v2.6.0",
+  "tags": [
+    "business-card",
+    "design",
+    "image-processing"
+  ],
+  "version": "2.6.0",
+  "license": "Apache-2.0",
+  "updatedAt": "2026-12-19",
+  "isExample": false,
+  "usage": {
+    "instructions": "提供名片使用场景、要保留的文字和可选参考图；建议用脱敏示例。技能可制作新卡、复刻或分层改编参考，并输出可编辑的 json_card_v1 与双面 PNG。渲染需要 Python 3.9+ 和上游文档列出的依赖；图片理解或生图能力由所用 Agent 提供。设计、预览、导出不要求绮迹账号。未提供的卡面、联系方式等不视为已核实；字体、模型和第三方素材适用上游各自说明。",
+    "example": "帮我为原创角色「渡星」做复古双色印刷风格的漫展交换名片。正面要人物名与星图，背面写「喜欢天文和独立游戏」；不要添加未提供的社交账号。输出正反面预览 PNG 和可编辑 JSON。"
+  },
+  "installations": [
+    {
+      "id": "github-release-zip",
+      "type": "download",
+      "label": "GitHub Releases 完整 Skill ZIP",
+      "summary": "下载 v2.6.0 的独立 Skill ZIP，不使用同页的 plugin ZIP。",
+      "client": "codex",
+      "scope": "project",
+      "platforms": [
+        "macos"
+      ],
+      "officialStatus": "maintainer",
+      "recommended": true,
+      "url": "https://github.com/kiraify-tech/card-studio/releases/download/v2.6.0/kiraify-card-studio-skill.zip",
+      "prerequisites": [
+        {
+          "name": "Codex 与 Python 3.9+",
+          "details": "先确认项目支持 .agents/skills，渲染依赖按上游说明准备。"
+        }
+      ],
+      "steps": [
+        {
+          "title": "下载并校验",
+          "description": "确认发布页是 Kiraify Tech 官方仓库。下载独立 Skill ZIP，并核对发布页列出的 SHA-256。"
+        },
+        {
+          "title": "安装完整目录",
+          "description": "解压并将含 SKILL.md 的 kiraify-card-studio 目录整体复制至项目 .agents/skills/，不要只复制入口文档。"
+        },
+        {
+          "title": "调用技能",
+          "description": "在 Codex 对话中使用 $kiraify-card-studio 并提供设计需求；需要渲染时按上游说明检查运行环境。"
+        }
+      ],
+      "verify": {
+        "description": "核对 SKILL.md、references、scripts 和附带资产均在完整目录下；先用不含真实个人信息的设计需求验证。"
+      },
+      "securityNote": "安装前审查脚本、依赖和上游许可。使用真实名片素材前删除不必要的个人信息；本地导出不需要连接账号，向绮迹提交导入草稿前先确认。",
+      "evidenceUrl": "https://github.com/kiraify-tech/card-studio/blob/6331cc2177d3a7364b52186fd874dab748b5418c/README.zh-CN.md"
+    }
+  ]
+}
